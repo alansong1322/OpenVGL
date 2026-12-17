@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt huggingface_hub
 
 ## Pre-trained checkpoint
 
-Prepare the [v1.0.1 checkpoint](https://huggingface.co/open-vgl/OpenVGL/tree/v1.0.1) once. This saves a local copy as `weights/pretrained.safetensors` with the parameter names expected by this branch.
+Prepare the [v1.0.2 checkpoint](https://huggingface.co/open-vgl/OpenVGL/tree/v1.0.2) once. This saves a local copy as `weights/pretrained.safetensors` with the parameter names expected by this branch.
 
 ```bash
 mkdir -p weights
@@ -37,7 +37,7 @@ python - <<'PYTHON'
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file, save_file
 
-path = hf_hub_download("open-vgl/OpenVGL", "multiview_pretrained.safetensors", revision="v1.0.1")
+path = hf_hub_download("open-vgl/OpenVGL", "multiview_pretrained.safetensors", revision="v1.0.2")
 state = load_file(path)
 state = {k.replace("backbone.transformer.", "backbone.pretrained.", 1): v for k, v in state.items()}
 save_file(state, "weights/pretrained.safetensors")
@@ -48,7 +48,7 @@ Each task loads the backbone from this file. Use the resulting task checkpoint f
 
 ## License
 
-The original OpenVGL code is released under the [MIT License](LICENSE). The [three checkpoints](https://huggingface.co/open-vgl/OpenVGL/blob/v1.0.1/LICENSE) use the same license.
+The original OpenVGL code is released under the [MIT License](LICENSE). All [three model checkpoints](https://huggingface.co/open-vgl/OpenVGL/blob/v1.0.2/LICENSE) are for **noncommercial use only** under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Third-party components and adaptations retain their own terms, including noncommercial restrictions. See the [third-party notices](https://github.com/alansong1322/OpenVGL/blob/main/licenses/NOTICES.txt), [Pi3 license](licenses/Pi3.txt), and [CC BY-NC-SA 4.0](licenses/CC-BY-NC-SA-4.0.txt).
 
