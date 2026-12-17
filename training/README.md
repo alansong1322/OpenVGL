@@ -21,7 +21,7 @@ Start from the multi-view pre-trained checkpoint. The two phases of 3D training 
 Use the same `RUN` directory for both phases so end-to-end training can load the heads and optimizer state.
 
 ```bash
-hf download open-vgl/OpenVGL multiview_pretrained.safetensors --revision v1.0.1 --local-dir weights
+hf download open-vgl/OpenVGL multiview_pretrained.safetensors --revision v1.0.2 --local-dir weights
 
 DATA=/path/to/datasets
 RUN=runs/openvgl

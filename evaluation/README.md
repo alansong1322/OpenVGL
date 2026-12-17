@@ -8,7 +8,7 @@ Use Python 3.10 or 3.11 for the pinned Open3D version. Prepare the [datasets](#d
 
 ```bash
 python -m pip install -r requirements-eval.txt huggingface_hub
-hf download open-vgl/OpenVGL openvgl.safetensors --revision v1.0.1 --local-dir weights
+hf download open-vgl/OpenVGL openvgl.safetensors --revision v1.0.2 --local-dir weights
 python evaluate.py --dataset all --data-root /path/to/eval
 ```
 

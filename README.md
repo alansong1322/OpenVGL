@@ -28,7 +28,7 @@ OpenVGL predicts camera poses, intrinsics, and dense 3D point maps from overlapp
 
 During multi-view pre-training, the backbone learns to predict dense correspondences between pairs of views. For 3D training, we replace the correspondence head with camera and geometry heads and train on 50,140 sequences from [16 public datasets](DATA.md).
 
-We release [all three checkpoints](https://huggingface.co/open-vgl/OpenVGL/tree/v1.0.1) and **code for the full OpenVGL pipeline**, from data preparation and multi-view pre-training to 3D training and evaluation.
+We release [all three checkpoints](https://huggingface.co/open-vgl/OpenVGL/tree/v1.0.2) and **code for the full OpenVGL pipeline**, from data preparation and multi-view pre-training to 3D training and evaluation.
 
 | What you want to do | Where to start |
 | --- | --- |
@@ -46,7 +46,7 @@ Use Python 3.10 or newer. Replace `path/to/images` with a folder containing at l
 git clone https://github.com/alansong1322/OpenVGL.git
 cd OpenVGL
 python -m pip install -r requirements.txt huggingface_hub
-hf download open-vgl/OpenVGL openvgl.safetensors confidence.safetensors --revision v1.0.1 --local-dir weights
+hf download open-vgl/OpenVGL openvgl.safetensors confidence.safetensors --revision v1.0.2 --local-dir weights
 python infer.py path/to/images --output scene.ply
 ```
 
@@ -62,7 +62,7 @@ This code builds on [DINOv2](https://github.com/facebookresearch/dinov2),
 
 ## License and attribution
 
-The original OpenVGL code is released under the [MIT License](LICENSE). The [three checkpoints](https://huggingface.co/open-vgl/OpenVGL/blob/v1.0.1/LICENSE) use the same license.
+The original OpenVGL code is released under the [MIT License](LICENSE). All [three model checkpoints](https://huggingface.co/open-vgl/OpenVGL/blob/v1.0.2/LICENSE) are for **noncommercial use only** under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Third-party components and adaptations retain their own terms, including noncommercial restrictions. See the [third-party notices](licenses/NOTICES.txt), [Pi3 license](licenses/Pi3.txt), and [VGGT-Ω license](evaluation/omega/LICENSE).
 
