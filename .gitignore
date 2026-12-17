@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+outputs/
+wandb/
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth

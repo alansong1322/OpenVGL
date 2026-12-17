@@ -1,0 +1,91 @@
+# 3D scene flow on PointOdyssey with the OpenVGL backbone.
+#   train:    accelerate launch --config_file configs/accelerate/ddp.yaml --num_processes 1 -m tasks.scene_flow.train data_root=... backbone_ckpt=...
+#   evaluate: python -m tasks.scene_flow.evaluate data_root=... ckpt=...
+
+data_root: ???          # .../PointOdyssey (contains train/ and test/; see data_preparation/pointodyssey/README.md)
+backbone_ckpt: null     # pretrained OpenVGL backbone (train)
+ckpt: null              # trained model: a checkpoint dir of train or a .bin/.safetensors file (evaluate)
+name: scene_flow_pointodyssey
+output_dir: outputs/${name}
+seed: 1111
+
+model:
+  name: vitg
+  out_layers: [19, 27, 33, 39]
+  alt_start: 13
+  qknorm_start: 13
+  rope_start: 13
+  cat_token: true
+  use_checkpoint: true
+  decoder_depth: 4
+  num_heads: 16
+  use_global_half: true          # the decoder reads the cross-view half of the backbone features
+  frames_chunk_size_train: 1
+  frames_chunk_size_eval: 8
+
+train_dataset:
+  length: 10000000      # virtual epoch length; sequences are re-permuted every epoch
+  dataset:
+    _target_: dataloader.pointodyssey.PointOdysseyDataset
+    data_root: ${data_root}
+    frame_num: 8        # overridden per batch by train.image_num_range
+    strides: [1, 2, 3, 4, 5]
+    z_max: 10.0
+    augment: true
+
+val_dataset:            # evaluated after every epoch (test split, a fixed set of short clips)
+  _target_: dataloader.pointodyssey.PointOdysseyDataset
+  data_root: ${data_root}
+  mode: test
+  frame_num: 8
+  strides: [2]
+  z_max: 10.0
+  resolution: [[518, 336]]
+
+train:
+  # one resolution per batch, drawn from all (W, H) with W, H multiples of 14,
+  # W / H in aspect_ratio_range and W * H in pixel_count_range
+  aspect_ratio_range: [0.5, 2.0]
+  pixel_count_range: [100000, 255000]
+  patch_size: 14
+  image_num_range: [4, 12]   # frames per clip, drawn per batch
+  max_img_per_gpu: 12        # clips per batch = floor(12 / frames)
+  num_epoch: 55
+  iters_per_epoch: 2500
+  num_workers: 16
+  base_seed: 666
+  mixed_precision: bf16
+  clip_grad: 1.0
+  clip_loss: 10              # skip (zero) a step whose loss exceeds this
+  find_unused_parameters: false
+  print_freq: 40
+  max_checkpoints: 10
+  use_wandb: false
+  val_clips: 100
+  optimizer:
+    lr: 5.0e-5               # motion head
+    encoder_lr: 5.0e-6       # backbone
+    weight_decay: 0.05
+    betas: [0.9, 0.95]
+  # constant learning rate (no schedule)
+
+loss:
+  alpha: 0.2                 # weight of -log(confidence)
+  grad_weight: 1.0           # temporal-difference term
+  topk_prob: 0.8             # fraction of iterations supervised on the top-k moving pixels only
+  topk_range: [0.2, 0.3]     # k as a fraction of the valid pixels
+
+eval:                        # evaluate.py: dense clips of the PointOdyssey test split
+  num_clips: 100
+  num_frames: 128
+  strides: [1]
+  query_idx: 0
+  resolution: [518, 336]
+  columns: [3, 515]          # pixels scored: central 512 columns (as for patch-16 backbones in the paper)
+  clip_seed: 123
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

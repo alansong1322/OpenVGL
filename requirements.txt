@@ -1,0 +1,16 @@
+# tested with python 3.11, torch 2.7.0 (CUDA 12.8), accelerate 1.12, hydra-core 1.3.2
+torch>=2.1
+torchvision
+accelerate>=0.30
+hydra-core>=1.3
+omegaconf
+einops
+jaxtyping  # 2D flow (UniCeption heads)
+numpy
+scipy
+pandas
+opencv-python
+pillow
+safetensors
+tqdm
+wandb  # optional, train.use_wandb=true

@@ -1,0 +1,86 @@
+# 2D optical flow + covisibility on StaticThings3D with the OpenVGL backbone.
+#   train:    accelerate launch --config_file configs/accelerate/ddp.yaml --num_processes 2 -m tasks.flow2d.train data_root=... backbone_ckpt=...
+#   evaluate: python -m tasks.flow2d.evaluate data_root=... ckpt=...
+
+data_root: ???          # .../StaticThings3D_processed (see data_preparation/staticthings3d/README.md)
+pairs_path: null        # DUSt3R pair list; default <data_root>/staticthings_pairs.npy
+backbone_ckpt: null     # pretrained OpenVGL backbone (train)
+ckpt: null              # trained model: a checkpoint dir of train or a .bin/.safetensors file (evaluate)
+name: flow2d_staticthings3d
+output_dir: outputs/${name}
+seed: 42
+
+model:
+  name: vitg
+  out_layers: [19, 27, 33, 39]
+  alt_start: 13
+  qknorm_start: 13
+  rope_start: 13
+  cat_token: true
+  use_checkpoint: true
+  info_sharing_dim: 768
+  info_sharing_depth: 12
+  info_sharing_heads: 12
+  info_sharing_indices: [5, 8]
+  flow_std: 25.0
+  symmetrize: true              # predict a->b and b->a for every pair (the backbone runs once)
+
+data:
+  val_fraction: 0.02            # no official split: 2% of the sequences (45) are held out
+  split_seed: 42
+  reproj_thresh: 5.0            # px; round-trip error below this counts as covisible
+  min_covisible_ratio: 0.0      # > 0 drops pairs with less overlap
+  max_depth: 200.0              # depths beyond this (background) are invalid
+  num_workers: 8
+  train:
+    batch_size_per_gpu: 6       # pairs (x2 directed pairs after symmetrization)
+    resolution:                 # (W, H), multiples of 14; one per batch
+      - [518, 392]
+      - [518, 336]
+      - [518, 294]
+      - [518, 266]
+      - [518, 168]
+    augment: true               # color jitter, JPEG, blur
+    aug_crop: 16
+    aug_focal: 0.9
+  val:
+    batch_size_per_gpu: 6
+    resolution: [[518, 392]]
+
+train:
+  num_epoch: 48
+  iters_per_epoch: 2000
+  mixed_precision: bf16
+  clip_grad: 1.0
+  find_unused_parameters: false
+  warmup_epochs: 4.8            # linear warmup, then cosine decay to min_lr_ratio x lr
+  min_lr_ratio: 0.01
+  print_freq: 50
+  max_checkpoints: 5
+  use_wandb: false
+  val_iters: 100                # batches per validation after every epoch
+  optimizer:
+    lr: 5.0e-5                  # info sharing + heads
+    encoder_lr: 5.0e-6          # backbone
+    weight_decay: 0.05
+    betas: [0.9, 0.95]
+
+loss:
+  flow_weight: 1.0
+  covisibility_weight: 10.0
+  alpha: 0.5
+  c: 0.24                       # px
+
+eval:                           # evaluate.py: held-out sequences
+  split: val
+  passes: 20                    # walks over the 45 sequences; each visit draws another pair -> 1680 directed pairs
+  batch_size: 6
+  resolution: [518, 392]
+  seed: 1234
+  num_workers: 8
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false
