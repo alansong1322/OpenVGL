@@ -1,0 +1,98 @@
+{
+  "Omniworld": {
+    "count": 10187,
+    "class": "datasets.sampling.ValidIntrinsicsOmniWorld",
+    "probability": 0.1607834198564181,
+    "data_root": "${data_root}/omniworld_game_11k/extracted_v1"
+  },
+  "Hypersim": {
+    "count": 613,
+    "class": "datasets.hypersim.HyperSimDataset",
+    "probability": 0.03944103890357506,
+    "data_root": "${data_root}/hypersim/scenes"
+  },
+  "VirtualKitti": {
+    "count": 80,
+    "class": "datasets.vkitti2.VirtualKITTI2Dataset",
+    "probability": 0.014248301692305376,
+    "data_root": "${data_root}/virtual_kitti_2/extracted"
+  },
+  "TartanAirV2": {
+    "count": 1003,
+    "class": "datasets.tartanair_v2.TartanAirV2Dataset",
+    "probability": 0.05045086017828352,
+    "data_root": "${data_root}/tartanair_v2/extracted"
+  },
+  "Syn4D": {
+    "count": 4039,
+    "class": "datasets.syn4d.Syn4DDataset",
+    "probability": 0.10124067576839434,
+    "data_root": "${data_root}/syn4d/extracted_v1"
+  },
+  "MegaSynth": {
+    "count": 15099,
+    "class": "datasets.megasynth.MegaSynthDataset",
+    "probability": 0.19574568682140428,
+    "data_root": "${data_root}/megasynth/extracted_v1"
+  },
+  "DynamicReplica": {
+    "count": 966,
+    "class": "datasets.dynamic_replica.DynamicReplicaDataset",
+    "probability": 0.04951156704208672,
+    "data_root": "${data_root}/dynamic_replica/data"
+  },
+  "EDEN": {
+    "count": 659,
+    "class": "datasets.eden.EDENDataset",
+    "probability": 0.04089411519930977,
+    "data_root": "${data_root}/eden/extracted"
+  },
+  "MVS-Synth": {
+    "count": 106,
+    "class": "datasets.mvs_synth.MVSSynthDataset",
+    "probability": 0.016401026918376534,
+    "data_root": "${data_root}/mvs_synth/extracted_v1/GTAV_720"
+  },
+  "TartanGround": {
+    "count": 377,
+    "class": "datasets.tartanground.TartanGroundDataset",
+    "probability": 0.030930631282019,
+    "data_root": "${data_root}/tartanground/extracted_v1"
+  },
+  "ScanNetPP": {
+    "count": 856,
+    "class": "datasets.real_scenes.ScanNetPPDataset",
+    "probability": 0.04660741230673495,
+    "data_root": "${data_root}/scannetpp"
+  },
+  "DL3DV": {
+    "count": 7464,
+    "class": "datasets.scale_reference.SparseDL3DV",
+    "probability": 0.09182511820288797,
+    "data_root": "${data_root}/dl3dv_10k_480p"
+  },
+  "CO3DV2": {
+    "count": 3496,
+    "class": "datasets.scale_reference.ScaleCO3DV2",
+    "probability": 0.03143698336018837,
+    "data_root": "${data_root}/co3dv2_camera"
+  },
+  "ARKitScenes": {
+    "count": 4489,
+    "class": "datasets.real_scenes.ARKitScenesDataset",
+    "probability": 0.0711543822303549,
+    "data_root": "${data_root}/arkitscenes_3dod_geometry"
+  },
+  "ScanNet": {
+    "count": 446,
+    "class": "datasets.scannet_dense_geometry.ScanNetDenseGeometryDataset",
+    "probability": 0.033642289067717414,
+    "data_root": "${data_root}/scannet_dense_train"
+  },
+  "MatrixCity": {
+    "count": 260,
+    "class": "datasets.matrixcity.MatrixCityDataset",
+    "probability": 0.02568649116994368,
+    "data_root": "${data_root}/matrixcity_small_train"
+  }
+}

@@ -1,0 +1,1 @@
+"""VGGT-Ω pose and depth metrics, commit 48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6."""

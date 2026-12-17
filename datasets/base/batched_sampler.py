@@ -1,0 +1,71 @@
+import numpy as np
+import torch
+
+
+class BatchedRandomSampler:
+
+    def __init__(
+        self,
+        dataset,
+        batch_size,
+        pool_size,
+        world_size=1,
+        rank=0,
+        drop_last=True,
+        frame_num_list=None,
+    ):
+        self.batch_size = batch_size
+        self.pool_size = pool_size
+        self.len_dataset = N = len(dataset)
+        self.total_size = round_by(N, batch_size * world_size) if drop_last else N
+        assert (
+            world_size == 1 or drop_last
+        ), "must drop the last batch in distributed mode"
+        self.world_size = world_size
+        self.rank = rank
+        self.epoch = None
+        self.frame_num_list = frame_num_list
+
+    def __len__(self):
+        return self.total_size // self.world_size
+
+    def set_epoch(self, epoch, base_seed=777):
+        self.epoch = epoch
+        self.base_seed = base_seed
+
+    def __iter__(self):
+        if self.epoch is None:
+            assert (
+                self.world_size == 1 and self.rank == 0
+            ), "use set_epoch() if distributed mode is used"
+            seed = int(torch.empty((), dtype=torch.int64).random_().item())
+        else:
+            seed = self.epoch + self.base_seed
+        rng = np.random.default_rng(seed=seed)
+        sample_idxs = np.arange(self.total_size)
+        rng.shuffle(sample_idxs)
+        n_batches = (self.total_size + self.batch_size - 1) // self.batch_size
+        feat_idxs = rng.integers(self.pool_size, size=n_batches)
+        feat_idxs = np.broadcast_to(feat_idxs[:, None], (n_batches, self.batch_size))
+        feat_idxs = feat_idxs.ravel()[: self.total_size]
+        if self.frame_num_list is not None:
+            frame_nums = rng.choice(self.frame_num_list, size=n_batches)
+            frame_nums = np.broadcast_to(
+                frame_nums[:, None], (n_batches, self.batch_size)
+            )
+            frame_nums = frame_nums.ravel()[: self.total_size]
+            idxs = np.c_[sample_idxs, feat_idxs, frame_nums]
+        else:
+            idxs = np.c_[sample_idxs, feat_idxs]
+        size_per_proc = self.batch_size * (
+            (self.total_size + self.world_size * self.batch_size - 1)
+            // (self.world_size * self.batch_size)
+        )
+        idxs = idxs[self.rank * size_per_proc : (self.rank + 1) * size_per_proc]
+        yield from (tuple(idx) for idx in idxs)
+
+
+def round_by(total, multiple, up=False):
+    if up:
+        total = total + multiple - 1
+    return total // multiple * multiple

@@ -1,0 +1,13 @@
+{
+  "name": "vitg",
+  "out_layers": [
+    19,
+    27,
+    33,
+    39
+  ],
+  "alt_start": 13,
+  "qknorm_start": 13,
+  "rope_start": 13,
+  "cat_token": true
+}

@@ -1,0 +1,184 @@
+{
+  "courtyard": {
+    "frames": [
+      "DSC_0286.JPG",
+      "DSC_0290.JPG",
+      "DSC_0296.JPG",
+      "DSC_0298.JPG",
+      "DSC_0304.JPG",
+      "DSC_0307.JPG",
+      "DSC_0308.JPG",
+      "DSC_0315.JPG",
+      "DSC_0316.JPG",
+      "DSC_0320.JPG"
+    ]
+  },
+  "delivery_area": {
+    "frames": [
+      "DSC_0676.JPG",
+      "DSC_0680.JPG",
+      "DSC_0686.JPG",
+      "DSC_0689.JPG",
+      "DSC_0693.JPG",
+      "DSC_0697.JPG",
+      "DSC_0703.JPG",
+      "DSC_0708.JPG",
+      "DSC_0710.JPG",
+      "DSC_0714.JPG"
+    ]
+  },
+  "electro": {
+    "frames": [
+      "DSC_9257.JPG",
+      "DSC_9264.JPG",
+      "DSC_9266.JPG",
+      "DSC_9274.JPG",
+      "DSC_9276.JPG",
+      "DSC_9280.JPG",
+      "DSC_9284.JPG",
+      "DSC_9293.JPG",
+      "DSC_9296.JPG",
+      "DSC_9299.JPG"
+    ]
+  },
+  "facade": {
+    "frames": [
+      "DSC_0326.JPG",
+      "DSC_0337.JPG",
+      "DSC_0344.JPG",
+      "DSC_0350.JPG",
+      "DSC_0355.JPG",
+      "DSC_0386.JPG",
+      "DSC_0389.JPG",
+      "DSC_0399.JPG",
+      "DSC_0409.JPG",
+      "DSC_0422.JPG"
+    ]
+  },
+  "kicker": {
+    "frames": [
+      "DSC_6487.JPG",
+      "DSC_6493.JPG",
+      "DSC_6494.JPG",
+      "DSC_6497.JPG",
+      "DSC_6503.JPG",
+      "DSC_6506.JPG",
+      "DSC_6508.JPG",
+      "DSC_6513.JPG",
+      "DSC_6516.JPG",
+      "DSC_6520.JPG"
+    ]
+  },
+  "meadow": {
+    "frames": [
+      "DSC_6535.JPG",
+      "DSC_6537.JPG",
+      "DSC_6536.JPG",
+      "DSC_6548.JPG",
+      "DSC_6541.JPG",
+      "DSC_6558.JPG",
+      "DSC_6560.JPG",
+      "DSC_6556.JPG",
+      "DSC_6539.JPG",
+      "DSC_6559.JPG"
+    ]
+  },
+  "office": {
+    "frames": [
+      "DSC_0241.JPG",
+      "DSC_0237.JPG",
+      "DSC_0235.JPG",
+      "DSC_0252.JPG",
+      "DSC_0239.JPG",
+      "DSC_0230.JPG",
+      "DSC_0231.JPG",
+      "DSC_0221.JPG",
+      "DSC_0242.JPG",
+      "DSC_0228.JPG"
+    ]
+  },
+  "pipes": {
+    "frames": [
+      "DSC_0636.JPG",
+      "DSC_0637.JPG",
+      "DSC_0638.JPG",
+      "DSC_0639.JPG",
+      "DSC_0640.JPG",
+      "DSC_0641.JPG",
+      "DSC_0642.JPG",
+      "DSC_0643.JPG",
+      "DSC_0644.JPG",
+      "DSC_0645.JPG"
+    ]
+  },
+  "playground": {
+    "frames": [
+      "DSC_0568.JPG",
+      "DSC_0573.JPG",
+      "DSC_0576.JPG",
+      "DSC_0581.JPG",
+      "DSC_0584.JPG",
+      "DSC_0587.JPG",
+      "DSC_0592.JPG",
+      "DSC_0594.JPG",
+      "DSC_0602.JPG",
+      "DSC_0603.JPG"
+    ]
+  },
+  "relief": {
+    "frames": [
+      "DSC_0427.JPG",
+      "DSC_0432.JPG",
+      "DSC_0435.JPG",
+      "DSC_0436.JPG",
+      "DSC_0441.JPG",
+      "DSC_0443.JPG",
+      "DSC_0445.JPG",
+      "DSC_0449.JPG",
+      "DSC_0452.JPG",
+      "DSC_0455.JPG"
+    ]
+  },
+  "relief_2": {
+    "frames": [
+      "DSC_0459.JPG",
+      "DSC_0461.JPG",
+      "DSC_0466.JPG",
+      "DSC_0467.JPG",
+      "DSC_0470.JPG",
+      "DSC_0475.JPG",
+      "DSC_0477.JPG",
+      "DSC_0480.JPG",
+      "DSC_0483.JPG",
+      "DSC_0487.JPG"
+    ]
+  },
+  "terrace": {
+    "frames": [
+      "DSC_0259.JPG",
+      "DSC_0261.JPG",
+      "DSC_0264.JPG",
+      "DSC_0267.JPG",
+      "DSC_0270.JPG",
+      "DSC_0272.JPG",
+      "DSC_0275.JPG",
+      "DSC_0276.JPG",
+      "DSC_0278.JPG",
+      "DSC_0284.JPG"
+    ]
+  },
+  "terrains": {
+    "frames": [
+      "DSC_0658.JPG",
+      "DSC_0624.JPG",
+      "DSC_0651.JPG",
+      "DSC_0629.JPG",
+      "DSC_0660.JPG",
+      "DSC_0614.JPG",
+      "DSC_0625.JPG",
+      "DSC_0664.JPG",
+      "DSC_0657.JPG",
+      "DSC_0656.JPG"
+    ]
+  }
+}

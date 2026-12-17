@@ -1,0 +1,5 @@
+torch>=2.5
+safetensors>=0.4
+numpy>=1.26
+Pillow>=10.1
+einops>=0.8

@@ -1,0 +1,128 @@
+{
+  "breakfast_room": {
+    "frames": [
+      "img51.png",
+      "img91.png",
+      "img136.png",
+      "img386.png",
+      "img404.png",
+      "img415.png",
+      "img474.png",
+      "img517.png",
+      "img1021.png",
+      "img1137.png"
+    ]
+  },
+  "complete_kitchen": {
+    "frames": [
+      "img526.png",
+      "img600.png",
+      "img711.png",
+      "img730.png",
+      "img806.png",
+      "img997.png",
+      "img1017.png",
+      "img1134.png",
+      "img1142.png",
+      "img1170.png"
+    ]
+  },
+  "green_room": {
+    "frames": [
+      "img82.png",
+      "img301.png",
+      "img492.png",
+      "img574.png",
+      "img987.png",
+      "img1000.png",
+      "img1016.png",
+      "img1067.png",
+      "img1184.png",
+      "img1289.png"
+    ]
+  },
+  "grey_white_room": {
+    "frames": [
+      "img46.png",
+      "img118.png",
+      "img150.png",
+      "img374.png",
+      "img474.png",
+      "img817.png",
+      "img1056.png",
+      "img1195.png",
+      "img1265.png",
+      "img1449.png"
+    ]
+  },
+  "kitchen": {
+    "frames": [
+      "img140.png",
+      "img177.png",
+      "img344.png",
+      "img450.png",
+      "img503.png",
+      "img518.png",
+      "img573.png",
+      "img918.png",
+      "img1217.png",
+      "img1437.png"
+    ]
+  },
+  "morning_apartment": {
+    "frames": [
+      "img160.png",
+      "img218.png",
+      "img237.png",
+      "img276.png",
+      "img429.png",
+      "img508.png",
+      "img759.png",
+      "img783.png",
+      "img784.png",
+      "img831.png"
+    ]
+  },
+  "staircase": {
+    "frames": [
+      "img57.png",
+      "img286.png",
+      "img539.png",
+      "img568.png",
+      "img661.png",
+      "img715.png",
+      "img761.png",
+      "img795.png",
+      "img810.png",
+      "img863.png"
+    ]
+  },
+  "thin_geometry": {
+    "frames": [
+      "img10.png",
+      "img76.png",
+      "img113.png",
+      "img162.png",
+      "img197.png",
+      "img269.png",
+      "img281.png",
+      "img355.png",
+      "img366.png",
+      "img367.png"
+    ]
+  },
+  "whiteroom": {
+    "frames": [
+      "img66.png",
+      "img151.png",
+      "img326.png",
+      "img359.png",
+      "img364.png",
+      "img581.png",
+      "img944.png",
+      "img1255.png",
+      "img1273.png",
+      "img1318.png"
+    ]
+  }
+}

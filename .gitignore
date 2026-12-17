@@ -1,0 +1,15 @@
+/weights/
+*.safetensors
+__pycache__/
+.DS_Store
+*.ply
+*.py[cod]
+*.pt
+*.pth
+*.bin
+.venv/
+/runs/
+/data/
+*.so
+*.npz
+.ruff_cache/

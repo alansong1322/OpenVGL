@@ -1,0 +1,38 @@
+{
+  "seed": 1111,
+  "sampler_seed": 666,
+  "stage": 1,
+  "offset": 0,
+  "steps": 5000,
+  "schedule_steps": 5000,
+  "freeze_backbone": true,
+  "accumulation": 10,
+  "workers": 4,
+  "checkpoint_every": 2500,
+  "optimizer": {
+    "head_lr": 5e-05,
+    "backbone_lr": 0,
+    "weight_decay": 0.05,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08
+  },
+  "normal_datasets": [
+    "Omniworld",
+    "Hypersim",
+    "VirtualKitti",
+    "TartanAirV2",
+    "Syn4D",
+    "MegaSynth",
+    "DynamicReplica",
+    "EDEN",
+    "MVS-Synth",
+    "TartanGround",
+    "MatrixCity",
+    "ScanNet++Geometry",
+    "ARKitScenes",
+    "ScanNetDense"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "DynamicReplica": {
+    "_target_": "datasets.dynamic_replica.DynamicReplicaDataset",
+    "data_root": "${data_root}/dynamic_replica/data",
+    "use_depth_mask": false,
+    "frame_num": 8,
+    "aug_crop": 16,
+    "aug_focal": 0.9,
+    "transform": {
+      "_partial_": true,
+      "_target_": "datasets.base.transforms.JitterJpegLossBlurring"
+    },
+    "mode": "train"
+  },
+  "MatrixCity": {
+    "require_installation_manifests": false,
+    "_target_": "datasets.matrixcity.MatrixCityDataset",
+    "data_root": "${data_root}/matrixcity_small_train",
+    "cities": [
+      "small_city",
+      "big_city"
+    ],
+    "view_types": [
+      "aerial",
+      "street"
+    ],
+    "chunk_size": 512,
+    "min_frames": 24,
+    "frame_num": 8,
+    "aug_crop": 16,
+    "aug_focal": 0.9,
+    "transform": {
+      "_partial_": true,
+      "_target_": "datasets.base.transforms.JitterJpegLossBlurring"
+    },
+    "mode": "train"
+  },
+  "VirtualKitti": {
+    "_target_": "datasets.vkitti2.VirtualKITTI2Dataset",
+    "data_root": "${data_root}/virtual_kitti_2/extracted",
+    "frame_num": 8,
+    "aug_crop": 16,
+    "aug_focal": 0.9,
+    "transform": {
+      "_partial_": true,
+      "_target_": "datasets.base.transforms.JitterJpegLossBlurring"
+    },
+    "mode": "train"
+  },
+  "Hypersim": {
+    "_target_": "datasets.hypersim.HyperSimDataset",
+    "data_root": "${data_root}/hypersim/scenes",
+    "split_csv": "${data_root}/hypersim/metadata/metadata_images_split_scene_v1.csv",
+    "camera_parameters_csv": "${data_root}/hypersim/metadata/metadata_camera_parameters.csv",
+    "frame_num": 8,
+    "aug_crop": 16,
+    "aug_focal": 0.9,
+    "transform": {
+      "_partial_": true,
+      "_target_": "datasets.base.transforms.JitterJpegLossBlurring"
+    },
+    "mode": "train"
+  },
+  "Omniworld": {
+    "_target_": "datasets.sampling.ValidIntrinsicsOmniWorld",
+    "data_root": "${data_root}/omniworld_game_11k/extracted_v1",
+    "split_root": "${data_root}/omniworld_game_11k/splits_v1",
+    "metadata_csv": "${data_root}/omniworld_game_11k/raw_hf/metadata/omniworld_game_metadata.csv",
+    "use_metric_scale": true,
+    "frame_num": 8,
+    "aug_crop": 16,
+    "aug_focal": 0.9,
+    "transform": {
+      "_partial_": true,
+      "_target_": "datasets.base.transforms.JitterJpegLossBlurring"
+    },
+    "mode": "train"
+  }
+}

@@ -1,0 +1,110 @@
+Third-party code and adaptations remain subject to their upstream licenses.
+References below to a root LICENSE file refer to the original project.
+The Pi3 notices are in licenses/Pi3.txt and licenses/pi3_camera_head.txt.
+
+openvgl.backbone.dinov2
+Copyright (c) Meta Platforms, Inc. and affiliates.
+This source code is licensed under the Apache License, Version 2.0
+found in the LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.attention
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.block
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.drop_path
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.layer_scale
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.mlp
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.patch_embed
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.rope
+Copyright (c) Meta Platforms, Inc. and affiliates.
+This source code is licensed under the Apache License, Version 2.0
+found in the LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.layers.swiglu_ffn
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.backbone.vision_transformer
+Copyright (c) Meta Platforms, Inc. and affiliates.
+This source code is licensed under the Apache License, Version 2.0
+found in the LICENSE file in the root directory of this source tree.
+
+openvgl.heads.geometry
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.heads.position
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+
+openvgl.layers.attention
+Copyright (c) Meta Platforms, Inc. and affiliates.
+This source code is licensed under the Apache License, Version 2.0
+found in the LICENSE file in the root directory of this source tree.
+
+openvgl.layers.block
+Copyright (c) Meta Platforms, Inc. and affiliates.
+This source code is licensed under the Apache License, Version 2.0
+found in the LICENSE file in the root directory of this source tree.
+
+openvgl.layers.pos_embed
+Copyright (C) 2022-present Naver Corporation. All rights reserved.
+Licensed under CC BY-NC-SA 4.0 (non-commercial use only).
+
+MapAnything geometry filters (adapted), copyright Meta Platforms, Inc. and affiliates. Apache License 2.0.
+
+evaluation/omega/metrics.py, evaluation/omega/eth3d.py
+VGGT-Ω, eval/metrics.py and adaptations of eval/prepare.py, 48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6
+Copyright (c) Meta Platforms, Inc. and affiliates.
+See evaluation/omega/LICENSE for the FAIR Noncommercial Research License.
+
+evaluation/geometry.py
+Similarity alignment and ICP adapted from Pi3 eval.py and CUT3R eval/mv_recon/utils.py.
+
+datasets.base.batched_sampler
+Copyright (C) 2024-present Naver Corporation. All rights reserved.
+Licensed under CC BY-NC-SA 4.0 (non-commercial use only).
+
+openvgl.utils.cropping (adapted from pi3.utils.cropping)
+Copyright (C) 2024-present Naver Corporation. All rights reserved.
+Licensed under CC BY-NC-SA 4.0 (non-commercial use only).
