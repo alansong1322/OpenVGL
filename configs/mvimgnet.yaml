@@ -1,0 +1,75 @@
+# Flow pre-training / fine-tuning of the OpenVGL backbone on MVImgNet (configs/multi.yaml: several datasets).
+#   accelerate launch --config_file configs/accelerate/ddp.yaml --num_processes 8 train.py data_root=... ckpt=...
+
+data_root: ???          # MVImgNet folder (see data_preparation/README.md)
+
+# initialization, by priority (a restarted run resumes from its own latest checkpoint instead)
+ckpt: null              # pre-trained OpenVGL, backbone + flow head: fine-tuning
+backbone_ckpt: null     # pre-trained OpenVGL backbone only; the flow head starts from scratch
+dinov2_ckpt: null       # official dinov2_vitg14_pretrain.pth: pre-training from scratch
+
+name: openvgl_pretrain
+output_dir: outputs/${name}
+seed: 1111
+
+model:
+  name: vitg
+  out_layers: [19, 27, 33, 39]
+  alt_start: 13
+  qknorm_start: 13
+  rope_start: 13
+  cat_token: true
+  use_checkpoint: true
+
+datasets:                      # a dataset is used if its data_root is set
+  mvimgnet:
+    _target_: dataloader.mvimgnet.MVImgNetDataset
+    data_root: ${data_root}
+    weight: 1                  # share of the training samples, relative to the other datasets
+    num_val_sequences: 100     # random sequences held out for validation
+    strides: [2, 3, 4]         # stride between the frames of a sample
+    min_frames: 24             # shorter sequences are left out
+
+teacher:
+  name: infinity1096/UFM-Refine   # Hugging Face id of the frozen UFM model that provides the flow targets
+  num_pairs: 8                    # view pairs supervised per sample (at most the number of views)
+  min_covis_ratio: 0.05           # pairs with a smaller covisible area are ignored
+
+train:
+  length: 10000000             # virtual epoch length; sequences are re-permuted every epoch
+  aspect_ratio_range: [0.5, 2.0]        # every batch draws one resolution (multiples of 14) with
+  pixel_count_range: [168000, 180000]   # width / height and width * height in these ranges
+  image_num_range: [8, 8]      # views per sample, drawn per batch
+  max_img_per_gpu: 24          # samples per batch = floor(24 / views)
+  num_epoch: 600
+  iters_per_epoch: 20000       # iterations, i.e. 20000 / gradient_accumulation_steps optimizer steps
+  gradient_accumulation_steps: 16
+  num_workers: 8
+  base_seed: 666
+  mixed_precision: bf16
+  clip_grad: 1.0
+  clip_loss: 10                # skip (zero) an iteration whose loss exceeds this
+  find_unused_parameters: true
+  print_freq: 40
+  vis_freq: 1000               # save a flow visualization to <output_dir>/flow_vis every n iterations (0: never)
+  max_checkpoints: 10
+  use_wandb: false
+  optimizer:
+    lr: 5.0e-5                 # flow head
+    encoder_lr: 5.0e-6         # backbone
+    weight_decay: 0.05
+    betas: [0.9, 0.95]
+  lr_scheduler:                # linear warmup from warmup_scale * lr, then constant
+    warmup_iters: 8000
+    warmup_scale: 1.0e-6
+
+val:                           # after every epoch: flow error w.r.t. the teacher on the held-out sequences
+  resolution: [[518, 336]]
+  num_views: 8
+  num_workers: 4
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

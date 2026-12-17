@@ -1,0 +1,119 @@
+# Flow pre-training / fine-tuning of the OpenVGL backbone on several datasets (see data_preparation/README.md).
+#   accelerate launch --config_file configs/accelerate/ddp.yaml --num_processes 8 train.py --config-name multi ckpt=...
+# Set the folder of every dataset you have in `data_roots` below. A dataset left at null is not used.
+
+defaults:
+  - mvimgnet
+  - _self_
+
+name: openvgl_pretrain_multi
+
+data_roots:
+  mvimgnet: null
+  realestate10k: null
+  dl3dv: null
+  spatialvid: null
+  waymo: null
+  epickitchens: null
+  droid: null
+  aerialmegadepth: null
+  tartanair: null
+  panda70m: null
+  ego4d: null
+  egodex: null
+  egocentric10k: null
+
+data_root: ${data_roots.mvimgnet}
+
+datasets:
+  mvimgnet:
+    num_val_sequences: 20
+  realestate10k:
+    _target_: dataloader.realestate10k.RealEstate10KDataset
+    data_root: ${data_roots.realestate10k}
+    weight: 1
+    num_val_sequences: 20
+    strides: [8, 10, 12, 14, 16, 18, 20]
+    min_frames: 1              # sequences are not scanned
+  dl3dv:
+    _target_: dataloader.dl3dv.DL3DVDataset
+    data_root: ${data_roots.dl3dv}
+    weight: 1
+    num_val_sequences: 20
+    strides: [4, 5, 6, 7, 8, 9, 10]
+    min_frames: 8
+  spatialvid:
+    _target_: dataloader.spatialvid.SpatialVIDDataset
+    data_root: ${data_roots.spatialvid}
+    weight: 1
+    num_val_sequences: 20
+    strides: [2, 3, 4]
+    min_frames: 24
+    sequence_list: data_preparation/spatialvid_sequences_hq.txt   # clip ids to use (null: every folder of data_root)
+  waymo:
+    _target_: dataloader.waymo.WaymoDataset
+    data_root: ${data_roots.waymo}
+    weight: 1
+    num_val_sequences: 20
+    strides: [1, 2, 3]
+    min_frames: 24
+    cameras: null              # camera ids to use; null: all
+  epickitchens:
+    _target_: dataloader.epickitchens.EpicKitchensDataset
+    data_root: ${data_roots.epickitchens}
+    weight: 0.5
+    num_val_sequences: 20
+    strides: [15, 16, 17, 18, 19, 20]
+    min_frames: 24
+  droid:
+    _target_: dataloader.droid.DroidDataset
+    data_root: ${data_roots.droid}
+    weight: 1
+    num_val_sequences: 20
+    strides: [1, 2]
+    min_frames: 24
+  aerialmegadepth:
+    _target_: dataloader.aerialmegadepth.AerialMegaDepthDataset
+    data_root: ${data_roots.aerialmegadepth}
+    weight: 1
+    num_val_sequences: 5
+    min_frames: 8
+    pairs_file: null           # official pairs (null: <data_root>/aerial_megadepth_train_part1.npz)
+  tartanair:
+    _target_: dataloader.tartanair.TartanAirDataset
+    data_root: ${data_roots.tartanair}
+    weight: 1
+    num_val_sequences: 20
+    strides: [2, 3, 4]
+    min_frames: 24
+    cameras: [lcam_front]      # null: every camera found
+  panda70m:
+    _target_: dataloader.panda70m.Panda70MDataset
+    data_root: ${data_roots.panda70m}
+    weight: 1
+    num_val_sequences: 20
+    strides: [2, 3, 4]
+    min_frames: 24
+    sequence_list: null        # text file with one <shard>/<clip> per line (null: every clip folder of data_root)
+  ego4d:
+    _target_: dataloader.ego4d.Ego4DDataset
+    data_root: ${data_roots.ego4d}
+    weight: 1
+    num_val_sequences: 20
+    strides: [6, 8, 10]
+    min_frames: 24
+  egodex:
+    _target_: dataloader.egodex.EgoDexDataset
+    data_root: ${data_roots.egodex}
+    weight: 1
+    num_val_sequences: 20
+    strides: [6, 8, 10]
+    min_frames: 24
+    parts: null                # e.g. [part1, part2]; null: every folder of data_root
+  egocentric10k:
+    _target_: dataloader.egocentric10k.Egocentric10KDataset
+    data_root: ${data_roots.egocentric10k}
+    weight: 1
+    num_val_sequences: 20
+    strides: [6, 8, 10]
+    min_frames: 24
