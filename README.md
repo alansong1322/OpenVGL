@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://www.zhongxiaocong.com/">Zhongxiao&nbsp;Cong</a><sup>1,*</sup> &emsp;&emsp;&emsp;
-  <a href="https://www.linkedin.com/in/alan-z-song/">Alan&nbsp;Z.&nbsp;Song</a><sup>2,*</sup> &emsp;&emsp;&emsp;
+  <a href="https://alansong1322.github.io/">Alan&nbsp;Z.&nbsp;Song</a><sup>2,*</sup> &emsp;&emsp;&emsp;
   <a href="https://andrewowens.com/">Andrew&nbsp;Owens</a><sup>1</sup> &emsp;&emsp;&emsp;
   <a href="https://shubhtuls.github.io/">Shubham&nbsp;Tulsiani</a><sup>2</sup>
 </p>
